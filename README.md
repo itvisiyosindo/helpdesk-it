@@ -2,6 +2,8 @@
 
 Aplikasi web internal untuk mengelola tiket pengaduan layanan IT secara terpusat dengan fitur **real-time update** menggunakan Socket.IO.
 
+**Dibuat Oleh:** Bintang Fauzan Dyan ([bintangfauzan1000@gmail.com](mailto:bintangfauzan1000@gmail.com))
+
 ## 🏗️ Tech Stack
 
 | Layer | Teknologi |

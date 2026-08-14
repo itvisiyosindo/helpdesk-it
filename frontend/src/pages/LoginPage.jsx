@@ -92,6 +92,16 @@ export default function LoginPage() {
 
         <div className="login-footer">
           Belum punya akun? <Link to="/register">Daftar di sini</Link>
+          <div style={{
+            marginTop: '1.5rem',
+            paddingTop: '0.75rem',
+            borderTop: '1px solid var(--color-border-light)',
+            fontSize: '0.75rem',
+            color: 'var(--color-text-muted)'
+          }}>
+            Dibuat oleh: <strong>Bintang Fauzan Dyan</strong><br/>
+            bintangfauzan1000@gmail.com
+          </div>
         </div>
       </div>
     </div>

@@ -71,6 +71,18 @@ export default function Sidebar({ isOpen, onClose }) {
           >
             <span>🚪</span> Keluar
           </button>
+          <div className="sidebar-creator" style={{
+            fontSize: '0.7rem',
+            textAlign: 'center',
+            color: 'var(--color-text-muted)',
+            marginTop: '1rem',
+            borderTop: '1px dashed var(--color-border)',
+            paddingTop: '0.5rem'
+          }}>
+            Dibuat oleh:<br />
+            <strong>Bintang Fauzan Dyan</strong><br />
+            <span style={{ fontSize: '0.65rem' }}>bintangfauzan1000@gmail.com</span>
+          </div>
         </div>
       </aside>
     </>
