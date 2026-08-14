@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id              Int              @id @default(autoincrement())
+  nama            String           @db.VarChar(100)
+  email           String           @unique @db.VarChar(150)
+  password        String           @db.VarChar(255)
+  role            Role             @default(pegawai)
+  createdAt       DateTime         @default(now()) @map("created_at")
+  tickets         Ticket[]         @relation("CreatedTickets")
+  assignedTickets Ticket[]         @relation("AssignedTickets")
+  comments        TicketComment[]
+
+  @@map("users")
+}
+
+model Ticket {
+  id          Int              @id @default(autoincrement())
+  userId      Int              @map("user_id")
+  judul       String           @db.VarChar(200)
+  deskripsi   String           @db.Text
+  kategori    String           @db.VarChar(50)
+  prioritas   Prioritas        @default(sedang)
+  status      Status           @default(baru)
+  assignedTo  Int?             @map("assigned_to")
+  createdAt   DateTime         @default(now()) @map("created_at")
+  updatedAt   DateTime         @updatedAt @map("updated_at")
+
+  user        User             @relation("CreatedTickets", fields: [userId], references: [id])
+  assignee    User?            @relation("AssignedTickets", fields: [assignedTo], references: [id])
+  comments    TicketComment[]
+  attachments Attachment[]
+
+  @@map("tickets")
+}
+
+model TicketComment {
+  id          Int      @id @default(autoincrement())
+  ticketId    Int      @map("ticket_id")
+  userId      Int      @map("user_id")
+  isiKomentar String   @map("isi_komentar") @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  ticket      Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id])
+
+  @@map("ticket_comments")
+}
+
+model Attachment {
+  id         Int      @id @default(autoincrement())
+  ticketId   Int      @map("ticket_id")
+  fileUrl    String   @map("file_url") @db.VarChar(500)
+  uploadedAt DateTime @default(now()) @map("uploaded_at")
+
+  ticket     Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@map("attachments")
+}
+
+enum Role {
+  pegawai
+  admin
+}
+
+enum Prioritas {
+  rendah
+  sedang
+  tinggi
+}
+
+enum Status {
+  baru
+  diproses
+  selesai
+  ditolak
+  butuh_info
+}
